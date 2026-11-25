@@ -20,40 +20,37 @@ const AI_ADDON_EUR = 80; // AI Assistant — one flat add-on / month
  * want tracked; each one costs slots (catalog size + monitoring complexity) and
  * the price is computed from the total.
  *
- * Pricing curve: anchored at 5 slots = €179, 10 = €499, 20 = €799 (the old
- * tier prices), linear between anchors, floor €119/month. Beyond the last
- * anchor the final per-slot rate (€30) keeps going — one curve for any size.
+ * Pricing: €99 platform fee + a per-slot rate that DROPS as slots grow —
+ * €45 for the first 5, €40 for 6–10, €35 for 11–20, €30 beyond. Volume
+ * discount built in.
  * ------------------------------------------------------------------------- */
 
-const PRICE_ANCHORS: Array<[number, number]> = [
-  [0, 0],
-  [5, 179],
-  [10, 499],
-  [20, 799],
+const BASE_EUR = 99; // platform fee / month
+const SLOT_BANDS: Array<{ upTo: number; rate: number }> = [
+  { upTo: 5, rate: 45 },
+  { upTo: 10, rate: 40 },
+  { upTo: 20, rate: 35 },
+  { upTo: Infinity, rate: 30 },
 ];
-const MIN_MONTHLY_EUR = 119;
 
-/** piecewise-linear price for a slot total, rounded to a …9 price point */
-function monthlyForSlots(slots: number): number {
-  const [lastS, lastP] = PRICE_ANCHORS[PRICE_ANCHORS.length - 1];
-  const [prevS, prevP] = PRICE_ANCHORS[PRICE_ANCHORS.length - 2];
-  let price: number;
-  if (slots > lastS) {
-    /* extend past the last anchor at the final segment's per-slot rate */
-    price = lastP + ((lastP - prevP) / (lastS - prevS)) * (slots - lastS);
-  } else {
-    price = lastP;
-    for (let i = 1; i < PRICE_ANCHORS.length; i++) {
-      const [s0, p0] = PRICE_ANCHORS[i - 1];
-      const [s1, p1] = PRICE_ANCHORS[i];
-      if (slots <= s1) {
-        price = p0 + ((slots - s0) / (s1 - s0)) * (p1 - p0);
-        break;
-      }
-    }
+/** per-band breakdown, e.g. 7 slots → [{count:5, rate:50}, {count:2, rate:40}] */
+function slotBreakdown(slots: number): Array<{ count: number; rate: number }> {
+  const parts: Array<{ count: number; rate: number }> = [];
+  let used = 0;
+  for (const band of SLOT_BANDS) {
+    if (slots <= used) break;
+    const count = Math.min(slots, band.upTo) - used;
+    if (count > 0) parts.push({ count, rate: band.rate });
+    used += count;
   }
-  const nined = Math.round((price - 9) / 10) * 10 + 9; // €243 → €239
-  return Math.max(MIN_MONTHLY_EUR, nined);
+  return parts;
+}
+
+function monthlyForSlots(slots: number): number {
+  return (
+    BASE_EUR +
+    slotBreakdown(slots).reduce((s, p) => s + p.count * p.rate, 0)
+  );
 }
 
 function formatEUR(amount: number) {
@@ -287,6 +284,13 @@ function SubscriptionCalculator({ billing }: { billing: "monthly" | "annual" }) 
             <span className="text-slate-400">/ month</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">
+            {formatEUR(BASE_EUR)} platform
+            {slotBreakdown(total).map(
+              (p) => ` + ${p.count} × ${formatEUR(p.rate)}`
+            )}
+            {aiOn && ` + ${formatEUR(AI_ADDON_EUR)} AI Assistant`}
+          </p>
+          <p className="mt-1 text-xs text-slate-400">
             {billing === "annual"
               ? `billed annually — ${formatEUR(effective * 12)}/year (20% off)`
               : "billed monthly · save 20% on annual billing"}
@@ -372,8 +376,11 @@ export function PricingSection() {
       </div>
 
       <p className="text-neutral-700 mb-8 max-w-3xl">
-        No plans to pick. Build your competitor list below and get your price —
-        starts from {formatEUR(MIN_MONTHLY_EUR)}/month. Every subscription
+        No plans to pick. One simple formula: a {formatEUR(BASE_EUR)}/month
+        platform fee plus a per-slot rate that gets cheaper the more you
+        track — €45/slot for the first five, down to €30/slot at scale.
+        Build your competitor list below and see your price. Every
+        subscription
         includes the full platform with unlimited products of your own; the AI
         Assistant is one flat {formatEUR(AI_ADDON_EUR)}/month add-on covering
         your whole package, however many competitors you track. Prices in EUR,
@@ -393,6 +400,9 @@ export function PricingSection() {
         </span>
         <span className="rounded-full bg-indigo-50 text-indigo-800 ring-1 ring-indigo-100 px-3 py-1.5 font-semibold">
           complex competitor website: +1 slot
+        </span>
+        <span className="rounded-full bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white px-3 py-1.5 font-semibold">
+          €99 platform + per-slot rate that drops as you grow: €45 → €30
         </span>
       </div>
 

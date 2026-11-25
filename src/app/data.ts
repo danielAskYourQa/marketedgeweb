@@ -71,7 +71,7 @@ export const defaultFaqs = [
   },
   {
     q: "How is pricing structured?",
-    a: "There are no tiers — you build your own subscription. Add the competitors you want tracked; each uses slots based on catalog size and monitoring complexity, and the slots set your price, starting from €119/month. Every subscription includes the full platform with unlimited products of your own; the AI Assistant is one flat +€80/month for the whole package, added once no matter how many competitors you track. Annual billing saves 20%, and one price curve covers any market size — volume discount built in.",
+    a: "There are no tiers — you build your own subscription with one simple formula: a €99/month platform fee plus a per-slot rate that drops as you grow (€45/slot for the first 5, €40 for the next 5, €35 up to 20, €30 beyond — volume discount built in). Each competitor uses slots based on catalog size and monitoring complexity. Every subscription includes the full platform with unlimited products of your own; the AI Assistant is one flat +€80/month for the whole package, added once no matter how many competitors you track. Annual billing saves 20%.",
   },
   {
     q: "What counts as one competitor slot?",
