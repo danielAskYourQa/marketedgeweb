@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
+import { WatchTour } from "./ExplainerVideo";
 
 /* ---------------------------------------------------------------------------
  * Hero — dark navy stage, centered headline, and a semi-arc snap carousel of
@@ -27,7 +28,7 @@ function ShotSlide({ src, alt }: { src: string; alt: string }) {
           src={src}
           alt={alt}
           width={1568}
-          height={746}
+          height={712}
           sizes="(max-width: 768px) 88vw, 660px"
           className="w-full h-auto rounded-lg ring-1 ring-white/10"
         />
@@ -51,11 +52,11 @@ const SLIDES = [
   },
   {
     key: "product-gaps",
-    label: "Product gaps",
+    label: "Missing products",
     Card: () => (
       <ShotSlide
-        src="/shot-product-gaps.png"
-        alt="Market Edge Product Gaps: products competitors sell that you don't, by category and brand, with opportunity scores and lowest market price"
+        src="/shot-missing-products.png"
+        alt="Market Edge Missing products: every product competitors sell that you don't, with photos, prices and which shops carry it"
       />
     ),
   },
@@ -74,18 +75,18 @@ const SLIDES = [
     label: "Assortment intelligence",
     Card: () => (
       <ShotSlide
-        src="/shot-assortment.png"
-        alt="Market Edge Assortment Intelligence: competitor listings, product gaps, brand gaps, category coverage and opportunity engine on live data"
+        src="/shot-market-coverage.png"
+        alt="Market Edge Market coverage: heatmap of products listed per category by each shop, with your coverage of the matchable market"
       />
     ),
   },
   {
     key: "brand-gaps",
-    label: "Brand gaps",
+    label: "Today",
     Card: () => (
       <ShotSlide
-        src="/shot-brand-gaps.png"
-        alt="Market Edge Brand Gaps: brands competitors carry that you don't, with missing products, price profile and where each brand lives"
+        src="/shot-today.png"
+        alt="Market Edge Today page: decisions needed today, your price and stock position against each shop, and what changed overnight"
       />
     ),
   },
@@ -101,11 +102,11 @@ const SLIDES = [
   },
   {
     key: "head-to-head",
-    label: "Head-to-Head",
+    label: "Ask MarketEdge AI",
     Card: () => (
       <ShotSlide
-        src="/shot-head-to-head.png"
-        alt="Market Edge Head-to-Head: shared products with one competitor, who wins on price, combined territory and contested categories"
+        src="/shot-ask-marketedge.png"
+        alt="Ask MarketEdge AI assistant with suggested questions about your catalog, matched products and competitors"
       />
     ),
   },
@@ -319,6 +320,7 @@ export function Hero() {
             >
               View pricing
             </a>
+            <WatchTour />
           </div>
         </Reveal>
 

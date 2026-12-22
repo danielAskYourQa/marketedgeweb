@@ -10,6 +10,7 @@ import {
   X,
   Layers,
   Info,
+  RotateCcw,
 } from "lucide-react";
 
 const ANNUAL_DISCOUNT = 0.2; // 20% off on annual
@@ -126,6 +127,7 @@ function SubscriptionCalculator({ billing }: { billing: "monthly" | "annual" }) 
     { id: 3, size: 1, isProtected: false },
   ]);
   const [nextId, setNextId] = useState(4);
+  const [bulkN, setBulkN] = useState("5");
   const [aiOn, setAiOn] = useState(false);
 
   const total = rows.reduce((s, r) => s + rowSlots(r), 0);
@@ -228,6 +230,56 @@ function SubscriptionCalculator({ billing }: { billing: "monthly" | "annual" }) 
         >
           <Plus className="h-4 w-4" aria-hidden />
           Add competitor
+        </button>
+
+        {/* bulk add — several competitors at once */}
+        <div className="inline-flex items-center rounded-xl border border-dashed border-white/20 overflow-hidden">
+          <input
+            type="number"
+            min={1}
+            max={50}
+            value={bulkN}
+            onChange={(e) => setBulkN(e.target.value)}
+            aria-label="How many competitors to add at once"
+            className="w-14 bg-transparent px-2 py-2 text-sm font-bold text-white text-center focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              /* clamp only when adding, so the field can be freely edited */
+              const n = Math.max(1, Math.min(50, parseInt(bulkN, 10) || 0));
+              if (!n) return;
+              setBulkN(String(n));
+              setRows((rs) => [
+                ...rs,
+                ...Array.from({ length: n }, (_, i) => ({
+                  id: nextId + i,
+                  size: 1,
+                  isProtected: false,
+                })),
+              ]);
+              setNextId((v) => v + n);
+            }}
+            className="border-l border-dashed border-white/20 px-3 py-2 text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition"
+          >
+            add at once
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setRows([
+              { id: 1, size: 1, isProtected: false },
+              { id: 2, size: 1, isProtected: false },
+              { id: 3, size: 1, isProtected: false },
+            ]);
+            setNextId(4);
+          }}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-white transition"
+        >
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+          clear all
         </button>
 
         {/* complexity explainer */}

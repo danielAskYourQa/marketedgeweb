@@ -162,11 +162,11 @@ export function Layout({ children }: { children: ReactNode }) {
             >
               <span
                 aria-hidden
-                className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-fuchsia-500 to-indigo-500 blur-md opacity-60 animate-pulse z-0"
+                className="pointer-events-none absolute -inset-1 rounded-3xl bg-gradient-to-tr from-fuchsia-500 to-indigo-500 blur-md opacity-60 animate-pulse z-0"
               />
               <span
                 aria-hidden
-                className="absolute inset-0 rounded-2xl ring-2 ring-fuchsia-500/30 animate-[ping_2.4s_ease-in-out_infinite] z-0"
+                className="pointer-events-none absolute inset-0 rounded-2xl ring-2 ring-fuchsia-500/30 animate-[ping_2.4s_ease-in-out_infinite] z-0"
               />
               <span className="relative z-10">Get in touch</span>
             </Link>

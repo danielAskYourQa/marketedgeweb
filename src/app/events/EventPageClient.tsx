@@ -130,7 +130,7 @@ function DashboardMock() {
         src="/shot-competitive.png"
         alt="MarketEdge Competitive Intelligence: competitors ranked by threat score, this week's market digest, moves, head-to-head and exploitable stock-outs on live data"
         width={1568}
-        height={746}
+        height={712}
         priority
         sizes="(max-width: 1024px) 92vw, 700px"
         className="w-full h-auto"
