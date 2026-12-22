@@ -32,6 +32,7 @@ const VIDEOS: Record<
   ro: {
     src: "/marketedge-explainer-ro.mp4",
     poster: "/marketedge-explainer-ro-poster.jpg",
+    vtt: "/marketedge-explainer-ro.vtt",
     flag: "🇷🇴",
     name: "Română",
   },
@@ -107,7 +108,7 @@ export function WatchTour() {
         <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-tr from-fuchsia-600 to-indigo-600 shadow-lg shadow-indigo-900/40 transition group-hover:scale-105">
           <Play className="h-4 w-4 translate-x-[1px] fill-white" aria-hidden />
         </span>
-        Watch the 76‑sec tour
+        Watch the 81‑sec tour
       </button>
 
       {open && (
